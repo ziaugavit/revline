@@ -2,7 +2,8 @@
 // The app links to the English URLs, so this is what sends a German iPhone to /de/privacy/.
 // A language picked by hand is remembered and always wins over the browser setting.
 (function () {
-  var LANGS = ["en", "de", "fr", "es", "es-419", "pt-br", "it", "nl", "nb", "sv", "ja", "ko"];
+  var LANGS = ["en", "de", "fr", "es", "es-419", "pt-br", "pt-pt", "it", "nl", "nb", "sv", "da", "fi", "et",
+               "lt", "lv", "pl", "cs", "tr", "ja", "ko", "th"];
   var KEY = "revline-lang";
   var script = document.currentScript;
   var root = script ? script.src.replace(/lang\.js(\?.*)?$/, "") : "/";
@@ -23,7 +24,7 @@
     tag = (tag || "").toLowerCase();
     var primary = tag.split("-")[0];
     if (primary === "es") return (tag === "es" || tag === "es-es") ? "es" : "es-419";
-    if (primary === "pt") return "pt-br";
+    if (primary === "pt") return tag === "pt-br" ? "pt-br" : "pt-pt";
     if (primary === "no" || primary === "nn" || primary === "nb") return "nb";
     return LANGS.indexOf(primary) >= 0 ? primary : null;
   }
